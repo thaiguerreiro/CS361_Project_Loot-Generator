@@ -387,7 +387,7 @@ def SavedItems():
     print("\n--------------------------------------------")
 
     # Attempt to get items from the Runtime Database microservice
-    items = getMicroserviceData(DatabaseURL, "Runtime Database")
+    items = GetMicroserviceData(DatabaseURL, "Runtime Database")
 
     # If there was an error getting the items, return to the main menu
     if items is None:
@@ -605,7 +605,7 @@ def TerminateServers():
 
 
 # Get info from a microservice server
-def getMicroserviceData(URL, serviceName, jsonData=None, method="GET"):
+def GetMicroserviceData(URL, serviceName, jsonData=None, method="GET"):
     try:
         if method == "GET":
             response = requests.get(URL, json=jsonData, timeout=5)
@@ -637,7 +637,9 @@ def getMicroserviceData(URL, serviceName, jsonData=None, method="GET"):
         print(f"\nErrored with status code: {response.status_code}. Reason: {error}")
         return None
 
-    return data.get("data")
+    if method == "GET":
+        return data.get("data")
+    return True
 
 
 # Main function to run the loot generator program
