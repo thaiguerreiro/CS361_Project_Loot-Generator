@@ -22,7 +22,7 @@ WeightSelectMS = MicroservicesDir / "Weighted-Select_Microservice" / "server.py"
 
 
 currKey = 1
-URL = "http://localhost:5001/items"
+DatabaseURL = "http://localhost:5001/items"
 
 # Constants for loot categories and rarities
 CATEGORIES = ["Weapon", "Armor", "Accessory"]
@@ -384,7 +384,7 @@ def SavedItems():
 
     # Test send save request
     try:
-        response = requests.get(URL)
+        response = requests.get(DatabaseURL)
     except requests.exceptions.ConnectionError:
         print("\nCould not connect to the Runtime Database microservice.")
         return
@@ -520,7 +520,7 @@ def SaveLoot(name, category, rarity, stat, statType, durability, trait, descript
 
     # Test send save request
     try:
-        response = requests.post(URL, json={
+        response = requests.post(DatabaseURL, json={
                 "key": currKey,
                 "value": newLoot
             })
@@ -549,7 +549,7 @@ def SaveLoot(name, category, rarity, stat, statType, durability, trait, descript
 def DeleteLoot(key):
     # Test send delete request
     try:
-        response = requests.delete(f"{URL}/{key}")
+        response = requests.delete(f"{DatabaseURL}/{key}")
     except requests.exceptions.ConnectionError:
         print("\nCould not connect to the Runtime Database microservice.")
         return
@@ -651,7 +651,7 @@ def main():
     TerminateServers() # Terminate any still running servers before exiting
         
 
-# Entry point of the program and start the server
+# Entry point of the program and start the servers
 if __name__ == "__main__":
     databaseProcess = None
 
