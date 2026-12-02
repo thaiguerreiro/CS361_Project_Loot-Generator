@@ -512,23 +512,14 @@ def SaveLoot(name, category, rarity, stat, statType, durability, trait, descript
         "description": description
     }
 
-    # Test send save request
-    try:
-        response = requests.post(DatabaseURL, json={
-                "key": currKey,
-                "value": newLoot
-            })
-    except requests.exceptions.ConnectionError:
+    # Send save request
+    response = GetMicroserviceData(DatabaseURL,
+                                   "Runtime Database",
+                                   jsonData=({"key": currKey, "value": newLoot}),
+                                   method="POST")
+
+    if response is None:
         print("\nCould not connect to the Runtime Database microservice.")
-        return False
-
-    # Get data and status code
-    data = response.json()
-    status = response.status_code
-
-    # If it is not a success, indicate error
-    if (not data.get("success")):
-        print(f"\nErrored with status code: {status}. Could not save. Reason: {data.get('error')}")
         return False
 
     # If successful, return success
