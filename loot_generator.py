@@ -23,6 +23,10 @@ WeightSelectMS = MicroservicesDir / "Weighted-Select_Microservice" / "server.py"
 
 currKey = 1
 DatabaseURL = "http://localhost:5001/items"
+SearchURL = "http://localhost:5189/search"
+SortURL = "http://localhost:5089/sort"
+WeightSelectURL = "http://localhost:5289/select"
+
 
 # Constants for loot categories and rarities
 CATEGORIES = ["Weapon", "Armor", "Accessory"]
