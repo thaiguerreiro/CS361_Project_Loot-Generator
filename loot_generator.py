@@ -448,7 +448,16 @@ def SavedItems():
                         option = 0
                         continue
 
-            case 3: # Return to main menu
+            case 3: # Sort items
+                pass
+
+            case 4: # Search for an item by key
+                pass
+
+            case 5: # Search for an item by name
+                pass
+            
+            case 6: # Return to main menu
                 return
 
 
