@@ -478,9 +478,12 @@ def ItemMenu():
 
     print("   1. View an item's description")
     print("   2. Delete an item")
-    print("   3. Return to Main Menu\n")
+    print("   3. Sort items")
+    print("   4. Search for an item by key")
+    print("   5. Search for an item by name")
+    print("   6. Return to Main Menu\n")
 
-    print("Select an option (1-3): ", end="")
+    print("Select an option (1-6): ", end="")
 
     
 # Function that saves item to a JSON file
