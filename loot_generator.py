@@ -1,6 +1,8 @@
+from http import server
 import random
 import json
 import os
+import sys
 import textwrap
 import requests
 import subprocess
@@ -8,10 +10,16 @@ import pathlib
 import time
 
 # Get the directory containing main.py
-ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
+servers = []
+Root = pathlib.Path(__file__).resolve().parent.parent
+MicroservicesDir = Root / "Project Microservices"
 
-# Location of the database microservice
-DATABASE_DIR = ROOT_DIR / "Project Microservices" / "Runtime-Database_Microservice"
+# Location of the microservices
+DatabaseDir = MicroservicesDir / "Runtime-Database_Microservice"
+SearchMS = MicroservicesDir / "Data-Searcher_Microservice" / "server.py"
+SortMS = MicroservicesDir / "Data-Sorter_Microservice" / "server.py"
+WeightSelectMS = MicroservicesDir / "Weighted-Select_Microservice" / "server.py"
+
 
 currKey = 1
 URL = "http://localhost:5001/items"
@@ -456,7 +464,7 @@ def SavedItems():
 
             case 5: # Search for an item by name
                 pass
-            
+
             case 6: # Return to main menu
                 return
 
@@ -632,28 +640,48 @@ def main():
 
     print("\nThank you for using this loot generator. Goodbye!\n")
 
-    database_process.terminate()
-    database_process.wait()
+    databaseProcess.terminate()
+    databaseProcess.wait()
         
 
 # Entry point of the program and start the server
 if __name__ == "__main__":
-    database_process = None
+    databaseProcess = None
 
     try:
-        database_process = subprocess.Popen(
+        databaseProcess = subprocess.Popen(
             ["node", "RuntimeDb.js"],
-            cwd=DATABASE_DIR
+            cwd=DatabaseDir
         )
+        searchProcess = subprocess.Popen(
+            [sys.executable, str(SearchMS)],
+            cwd=SearchMS.parent
+        )
+        sortProcess = subprocess.Popen(
+            [sys.executable, str(SortMS)],
+            cwd=SortMS.parent
+        )
+        weightSelectProcess = subprocess.Popen(
+            [sys.executable, str(WeightSelectMS)],
+            cwd=WeightSelectMS.parent
+        )
+
         print("\nStarting microservice servers, please wait...\n")
         time.sleep(0.5)
         print(". . .\n")
         time.sleep(0.5)
         print(". . .\n")
         time.sleep(0.5)
+        print(". . .\n")
+        time.sleep(0.5)
+
+        servers.append(databaseProcess)
+        servers.append(searchProcess)
+        servers.append(sortProcess)
+        servers.append(weightSelectProcess)
 
         # Check whether Node.js exited during startup
-        if database_process.poll() is not None:
+        if databaseProcess.poll() is not None:
             raise RuntimeError("Database server failed to start.")
 
         main()
@@ -663,6 +691,7 @@ if __name__ == "__main__":
         exit(1)
 
     finally:
-        if database_process is not None and database_process.poll() is None:
-            database_process.terminate()
-            database_process.wait()
+        for process in servers:
+            if process is not None and process.poll() is None:
+                process.terminate()
+                process.wait()
