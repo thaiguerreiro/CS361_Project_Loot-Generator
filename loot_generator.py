@@ -386,28 +386,18 @@ def SavedItems():
     print("                Saved Items")
     print("\n--------------------------------------------")
 
-    # Test send save request
-    try:
-        response = requests.get(DatabaseURL)
-    except requests.exceptions.ConnectionError:
-        print("\nCould not connect to the Runtime Database microservice.")
+    # Attempt to get items from the Runtime Database microservice
+    items = getMicroserviceData(DatabaseURL, "Runtime Database")
+
+    # If there was an error getting the items, return to the main menu
+    if items is None:
         return
-
-    # Get data and status code
-    data = response.json()
-    status = response.status_code
-
-    # If it is not a success, indicate error
-    if (not data.get("success")):
-        print(f"\nErrored with status code: {status}. Could not retrieve. Reason: {data.get('error')}")
-        return
-
-    items = data.get("data")
 
     # Display all items
     DisplayAllItems(items)
 
     while (1):
+        # Display the item menu options
         ItemMenu()
 
         # Get user input for the menu choice and handle invalid input
