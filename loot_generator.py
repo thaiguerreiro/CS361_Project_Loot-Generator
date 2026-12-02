@@ -605,9 +605,18 @@ def TerminateServers():
 
 
 # Get info from a microservice server
-def getMicroserviceData(URL, serviceName):
+def getMicroserviceData(URL, serviceName, jsonData=None, method="GET"):
     try:
-        response = requests.get(URL, timeout=5)
+        if method == "GET":
+            response = requests.get(URL, json=jsonData, timeout=5)
+        elif method == "POST":
+            response = requests.post(URL, json=jsonData, timeout=5)
+        elif method == "DELETE":
+            response = requests.delete(URL, json=jsonData, timeout=5)
+        else:
+            print(f"\nInvalid request method: {method}")
+            return None
+
     except requests.exceptions.ConnectionError:
         print(f"\nCould not connect to the {serviceName} microservice.")
         return None
@@ -623,11 +632,13 @@ def getMicroserviceData(URL, serviceName):
         return None
 
     # Check for errors
-    if not data.get("success"):
-        print(f"\nErrored with status code: {response.status_code}. Reason: {data.get('error')}")
+    if not isinstance(data, dict) or not data.get("success"):
+        error = data.get("error", "Unknown error") if isinstance(data, dict) else "Invalid response format"
+        print(f"\nErrored with status code: {response.status_code}. Reason: {error}")
         return None
 
     return data.get("data")
+
 
 # Main function to run the loot generator program
 def main():
