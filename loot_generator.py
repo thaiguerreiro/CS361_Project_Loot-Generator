@@ -610,6 +610,31 @@ def TerminateServers():
             process.wait()
 
 
+# Get info from a microservice server
+def getMicroserviceData(URL, serviceName):
+    try:
+        response = requests.get(URL, timeout=5)
+    except requests.exceptions.ConnectionError:
+        print(f"\nCould not connect to the {serviceName} microservice.")
+        return None
+    except requests.exceptions.Timeout:
+        print(f"\n{serviceName} microservice timed out.")
+        return None
+
+    # Get response data
+    try:
+        data = response.json()
+    except requests.exceptions.JSONDecodeError:
+        print(f"\nInvalid response from {serviceName} microservice.")
+        return None
+
+    # Check for errors
+    if not data.get("success"):
+        print(f"\nErrored with status code: {response.status_code}. Reason: {data.get('error')}")
+        return None
+
+    return data.get("data")
+
 # Main function to run the loot generator program
 def main():
     mainMenuChoice = 0
