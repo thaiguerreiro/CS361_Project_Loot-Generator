@@ -602,6 +602,14 @@ def CategoryMenu():
             return
 
 
+# Terminate still running servers
+def TerminateServers():
+    for process in servers:
+        if process is not None and process.poll() is None:
+            process.terminate()
+            process.wait()
+
+
 # Main function to run the loot generator program
 def main():
     mainMenuChoice = 0
@@ -640,8 +648,7 @@ def main():
 
     print("\nThank you for using this loot generator. Goodbye!\n")
 
-    databaseProcess.terminate()
-    databaseProcess.wait()
+    TerminateServers() # Terminate any still running servers before exiting
         
 
 # Entry point of the program and start the server
@@ -681,8 +688,9 @@ if __name__ == "__main__":
         servers.append(weightSelectProcess)
 
         # Check whether Node.js exited during startup
-        if databaseProcess.poll() is not None:
-            raise RuntimeError("Database server failed to start.")
+        for process in servers:
+            if process.poll() is not None:
+                raise RuntimeError(f"Microservice server {process.args[0]} failed to start.")
 
         main()
 
@@ -691,7 +699,5 @@ if __name__ == "__main__":
         exit(1)
 
     finally:
-        for process in servers:
-            if process is not None and process.poll() is None:
-                process.terminate()
-                process.wait()
+        TerminateServers()
+
