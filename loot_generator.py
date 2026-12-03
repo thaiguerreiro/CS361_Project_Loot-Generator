@@ -532,22 +532,12 @@ def SaveLoot(name, category, rarity, stat, statType, durability, trait, descript
 
 
 def DeleteLoot(key):
-    # Test send delete request
-    try:
-        response = requests.delete(f"{DatabaseURL}/{key}")
-    except requests.exceptions.ConnectionError:
-        print("\nCould not connect to the Runtime Database microservice.")
-        return
-
-    # Get data and status code
-    data = response.json()
-    status = response.status_code
-
-    # If it is not a success, indicate error
-    if (not data.get("success")):
-        print(f"\nErrored with status code: {status}. Could not delete. Reason: {data.get('error')}")
-
-    # If successful, declare so
+    response = CallMicroservice(f"{DatabaseURL}/{key}",
+                                "Runtime Database",
+                                method="DELETE")
+    if response is None:
+        print(f"\nCould not connect to the Runtime Database microservice.")
+        return False
     else:
         print(f"\nDeletion of item {key} successful.")
 
