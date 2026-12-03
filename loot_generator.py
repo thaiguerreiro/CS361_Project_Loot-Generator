@@ -22,7 +22,7 @@ currKey = 1
 DatabaseURL = "http://localhost:5001/items"
 SearchURL = "http://localhost:5189/search"
 SortURL = "http://localhost:5089/sort"
-WeightSelectURL = "http://localhost:5289/select"
+WeightSelectURL = "http://localhost:5289/random/weighted"
 
 
 # Constants for loot categories and rarities
