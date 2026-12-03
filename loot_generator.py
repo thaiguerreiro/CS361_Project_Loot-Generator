@@ -650,6 +650,7 @@ def SaveLoot(name, category, rarity, stat, statType, durability, trait, descript
         return True    
 
 
+# Delete a given key from the database
 def DeleteLoot(key):
     response = CallMicroservice(f"{DatabaseURL}/{key}",
                                 "Runtime Database",
