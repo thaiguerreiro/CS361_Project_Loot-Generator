@@ -19,10 +19,10 @@ WeightSelectMS = MicroservicesDir / "Weighted-Select_Microservice" / "server.py"
 
 
 currKey = 1
-DatabaseURL = "http://localhost:5001/items"
-SearchURL = "http://localhost:5189/search"
-SortURL = "http://localhost:5089/sort"
-WeightSelectURL = "http://localhost:5289/random/weighted"
+DatabaseURL = "http://127.0.0.1:5001/items"
+SearchURL = "http://127.0.0.1:5189/search"
+SortURL = "http://127.0.0.1:5089/sort"
+WeightSelectURL = "http://127.0.0.1:5289/random/weighted"
 
 
 # Constants for loot categories and rarities
@@ -162,7 +162,14 @@ def LootOptions(saved, category):
 
 # Function to generate random loot based on the selected category
 def GenerateLoot(category):
-    rarity = random.choice(RARITIES)
+    rarity = CallMicroservice(WeightSelectURL, "Weighted Select",
+                                jsonData={"items": RARITIES,
+                                          "weights": [5,4,3,2,1]},
+                                          method="POST")
+
+    if rarity is None:
+        print("\nCould not connect to the Weighted Select microservice.")
+        return None, None, None, None, None, None, None
 
     # Determine the type and stat type based on the category
     if category == "Weapon":
@@ -615,7 +622,7 @@ def CallMicroservice(URL, serviceName, jsonData=None, method="GET"):
         print(f"\nErrored with status code: {response.status_code}. Reason: {error}")
         return None
 
-    if method == "GET":
+    if "data" in data:
         return data.get("data")
     return True
 
