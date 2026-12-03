@@ -666,6 +666,8 @@ if __name__ == "__main__":
     databaseProcess = None
 
     try:
+        print("\nStarting microservice servers, please wait...\n")
+        
         databaseProcess = subprocess.Popen(
             ["node", "RuntimeDb.js"],
             cwd=DatabaseDir
@@ -683,7 +685,6 @@ if __name__ == "__main__":
             cwd=WeightSelectMS.parent
         )
 
-        print("\nStarting microservice servers, please wait...\n")
         time.sleep(0.5)
         print(". . .\n")
         time.sleep(0.5)
