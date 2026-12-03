@@ -455,7 +455,7 @@ def SavedItems():
                         continue
 
             case 3: # Sort items
-                pass
+                sortedItems = GetSortChoice(items)
 
             case 4: # Search for an item by key
                 pass
@@ -467,18 +467,48 @@ def SavedItems():
                 return
 
 
+# Get the choice for which order to sort by and return the choice
+def GetOrderChoice():
+    while(1):
+        print("\nChoose the order to sort by:\n")
+        print("   1. Ascending")
+        print("   2. Descending\n")
+
+        print("Select an option (1-2): ", end="")
+
+        try:
+            order = int(input())
+        except ValueError:
+            print("\nInvalid input. Please enter a number between 1 and 2.")
+            continue
+
+        if order not in (1, 2):
+            print("\nInvalid choice. Please select a valid option.")
+            continue
+
+        return order
+
+
 # Get the choice for which category to sort by and return the choice
 def GetSortChoice(items):
     while(1):
         SortItemsOptions()
+
         try:
             choice = int(input())
         except ValueError:
             print("\nInvalid input. Please enter a number between 1 and 7.")
-            return None
+            continue
+
+        if choice not in range(1, 8):
+            print("\nInvalid choice. Please select a valid option.")
+            continue
+
+        order = GetOrderChoice()
+
         match choice:
             case 1:
-                return SortItems(items, "key")
+                return items
             case 2:
                 return SortItems(items, "name")
             case 3:
