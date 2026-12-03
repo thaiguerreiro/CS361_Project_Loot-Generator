@@ -387,7 +387,7 @@ def SavedItems():
     print("\n--------------------------------------------")
 
     # Attempt to get items from the Runtime Database microservice
-    items = GetMicroserviceData(DatabaseURL, "Runtime Database")
+    items = CallMicroservice(DatabaseURL, "Runtime Database")
 
     # If there was an error getting the items, return to the main menu
     if items is None:
@@ -513,7 +513,7 @@ def SaveLoot(name, category, rarity, stat, statType, durability, trait, descript
     }
 
     # Send save request
-    response = GetMicroserviceData(DatabaseURL,
+    response = CallMicroservice(DatabaseURL,
                                    "Runtime Database",
                                    jsonData=({"key": currKey, "value": newLoot}),
                                    method="POST")
@@ -596,7 +596,7 @@ def TerminateServers():
 
 
 # Get info from a microservice server
-def GetMicroserviceData(URL, serviceName, jsonData=None, method="GET"):
+def CallMicroservice(URL, serviceName, jsonData=None, method="GET"):
     try:
         if method == "GET":
             response = requests.get(URL, json=jsonData, timeout=5)
