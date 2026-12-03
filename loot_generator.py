@@ -461,13 +461,38 @@ def SavedItems():
                 DisplayAllItems(sortedItems)
 
             case 4: # Search for an item by key
-                pass
+                validItems = SearchLoot(items, "key","exact")
+                DisplayAllItems(validItems)
 
             case 5: # Search for an item by name
-                pass
+                validItems = SearchLoot(items, "name", "include")
+                DisplayAllItems(validItems)
 
             case 6: # Return to main menu
                 return
+
+
+# Search for loot specified
+def SearchLoot(items, trait, type):
+    while(1):
+        if trait == "key":
+            choice = CheckKey(items, "search")
+            if choice == 0:
+                return 0
+
+        else:   
+            print(f"\nEnter the {trait} you would like to search for: ", end="")        
+            choice = input()
+
+        return CallMicroservice(
+            f"{SearchURL}/{type}",
+            "Data Searcher",
+            jsonData={
+                "items": items,
+                "trait": trait,
+                "search": choice
+                },
+            method="POST")
 
 
 # Get the choice for which order to sort by and return the choice
