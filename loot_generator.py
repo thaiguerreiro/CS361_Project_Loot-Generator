@@ -456,6 +456,9 @@ def SavedItems():
 
             case 3: # Sort items
                 sortedItems = GetSortChoice(items)
+                if sortedItems == None:
+                    continue
+                DisplayAllItems(sortedItems)
 
             case 4: # Search for an item by key
                 pass
@@ -504,21 +507,22 @@ def GetSortChoice(items):
             print("\nInvalid choice. Please select a valid option.")
             continue
 
-        order = GetOrderChoice()
+        if choice != 7:
+            order = GetOrderChoice()
 
         match choice:
             case 1:
-                return items
+                return SortItems(items, "key", order)
             case 2:
-                return SortItems(items, "name")
+                return SortItems(items, "name", order)
             case 3:
-                return SortItems(items, "category")
+                return SortItems(items, "category", order)
             case 4:
-                return SortItems(items, "rarity")
+                return SortItems(items, "rarity", order)
             case 5:
-                return SortItems(items, "stat")
+                return SortItems(items, "stat", order)
             case 6:
-                return SortItems(items, "durability")
+                return SortItems(items, "durability", order)
             case 7:
                 return None
             case _:
@@ -539,6 +543,43 @@ def SortItemsOptions():
     print("   7. Return to Saved Items Menu\n")
 
     print("Select an option (1-7): ", end="")
+
+
+# Sort items by a given key and order, and return the sorted items
+def SortItems(items, sortBy, order):
+    order = "asc" if order == 1 else "desc"
+    route = "custom" if sortBy == "rarity" else "trait"
+
+    # Convert dictionary into a list for the Data Sorter
+    itemList = [
+        {"key": key, "value": value}
+        for key, value in items.items()
+    ]
+
+    jsonData = {
+        "items": itemList,
+        "trait": sortBy,
+        "order": order
+    }
+
+    if sortBy == "rarity":
+        jsonData["customOrder"] = RARITIES
+
+    sortedItems = CallMicroservice(
+        f"{SortURL}/{route}",
+        "Data Sorter",
+        jsonData=jsonData,
+        method="POST"
+    )
+
+    if sortedItems is None:
+        return None
+
+    # Convert the sorted list back into a dictionary
+    return {
+        item["key"]: item["value"]
+        for item in sortedItems
+    }
 
 
 # Get an input from the user and check to make sure it's a valid key or 0
