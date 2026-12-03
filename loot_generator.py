@@ -467,6 +467,50 @@ def SavedItems():
                 return
 
 
+# Get the choice for which category to sort by and return the choice
+def GetSortChoice(items):
+    while(1):
+        SortItemsOptions()
+        try:
+            choice = int(input())
+        except ValueError:
+            print("\nInvalid input. Please enter a number between 1 and 7.")
+            return None
+        match choice:
+            case 1:
+                return SortItems(items, "key")
+            case 2:
+                return SortItems(items, "name")
+            case 3:
+                return SortItems(items, "category")
+            case 4:
+                return SortItems(items, "rarity")
+            case 5:
+                return SortItems(items, "stat")
+            case 6:
+                return SortItems(items, "durability")
+            case 7:
+                return None
+            case _:
+                print("\nInvalid choice. Please select a valid option.")
+
+
+# Display menu for sorting items by different criteria
+def SortItemsOptions():
+    print("\n--------------------------------------------\n")
+
+    print("Choose a category to sort by:\n")
+    print("   1. Sort by Key")
+    print("   2. Sort by Name")
+    print("   3. Sort by Category")
+    print("   4. Sort by Rarity")
+    print("   5. Sort by Stat")
+    print("   6. Sort by Durability")
+    print("   7. Return to Saved Items Menu\n")
+
+    print("Select an option (1-7): ", end="")
+
+
 # Get an input from the user and check to make sure it's a valid key or 0
 def CheckKey(items, command):
     while(1):
