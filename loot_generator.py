@@ -8,8 +8,7 @@ import time
 
 # Get the directory containing main.py
 servers = []
-Root = pathlib.Path(__file__).resolve().parent.parent
-MicroservicesDir = Root / "Project Microservices"
+MicroservicesDir = pathlib.Path(__file__).resolve().parent.parent / "Project Microservices"
 
 # Location of the microservices
 DatabaseDir = MicroservicesDir / "Runtime-Database_Microservice"
